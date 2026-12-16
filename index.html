@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EMI Calculator with Prepayments</title>
+<meta name="description" content="Estimate loan EMIs, compare recurring and lump-sum prepayments, understand interest costs and download a detailed repayment schedule.">
+<meta name="theme-color" content="#0b6e66">
+<meta name="robots" content="index,follow">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="styles.css">
+<!-- Ads: paste your ad network script tag here once your site is approved. -->
+</head>
+<body>
+<main class="wrap">
+<header class="site-header">
+  <a class="brand" href="index.html" aria-label="EMI Calculator home">EMI<span>wise</span></a>
+  <nav class="site-nav" aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Calculator</a>
+    <a href="guide.html">EMI guide</a>
+    <a href="about.html">About</a>
+    <a href="privacy.html">Privacy</a>
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch colour theme">☾</button>
+  </nav>
+</header>
+<h1>EMI Calculator with Prepayments</h1>
+<p class="sub">Plan your loan, test extra repayments and understand how much interest you could save.</p>
+
+<section class="two">
+  <div class="card">
+    <h2>Loan details</h2>
+    <div class="fields">
+      <label class="full">Loan amount
+        <input id="amt" type="number" inputmode="decimal" min="1" max="100000000" value="5000000">
+        <input id="amt-range" class="field-range" type="range" min="10000" max="100000000" step="10000" value="5000000" aria-label="Loan amount slider">
+      </label>
+      <label>Interest rate (% per year)
+        <input id="rate" type="number" inputmode="decimal" step="0.05" min="0" max="30" value="8.5">
+        <input id="rate-range" class="field-range" type="range" min="0" max="30" step="0.05" value="8.5" aria-label="Interest rate slider">
+      </label>
+      <label>Tenure<span class="row"><input id="ten" type="number" inputmode="numeric" min="1" max="50" value="20"><select id="unit" aria-label="Tenure unit"><option value="y">Years</option><option value="m">Months</option></select></span>
+        <input id="ten-range" class="field-range" type="range" min="1" max="50" step="1" value="20" aria-label="Tenure slider">
+      </label>
+      <label>First EMI month<input id="start" type="month"></label>
+      <label>Currency<select id="cur"><option value="INR">INR (₹)</option><option value="USD">USD ($)</option><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></label>
+    </div>
+  </div>
+  <div class="card">
+    <h2>Lumpsum prepayments</h2>
+    <label class="full">After each prepayment<select id="mode"><option value="tenure">Reduce tenure, keep EMI</option><option value="emi">Reduce EMI, keep tenure</option></select></label>
+    <div id="pre"></div>
+    <button id="add" class="btn" type="button">Add lump-sum prepayment</button>
+    <div class="recurring-box">
+      <h3>Recurring extra payment</h3>
+      <p class="muted">Model an additional amount paid with each selected EMI.</p>
+      <div class="fields">
+        <label>Extra amount<input id="recurring-amount" type="number" min="0" step="500" value="0"></label>
+        <label>Frequency<select id="recurring-frequency"><option value="m">Every month</option><option value="y">Every year</option></select></label>
+        <label>Start after EMI number<input id="recurring-start" type="number" min="1" value="1"></label>
+      </div>
+    </div>
+    <p id="warn" class="warn"></p>
+  </div>
+</section>
+
+<p id="err" class="warn"></p>
+
+<div id="res">
+  <section class="card">
+    <div class="hd"><h2>Summary</h2><div class="action-row">
+        <button id="share" class="btn" type="button">Copy share link</button>
+        <button id="csv" class="btn" type="button">Download CSV</button>
+        <button id="pdf" class="btn" type="button">Download PDF</button>
+      </div></div>
+    <div id="banner" class="banner"></div>
+    <div id="tiles" class="tiles"></div>
+  </section>
+
+  <!-- Ad slot 1: put your ad network code inside the ad-box div and remove the placeholder text. -->
+  <aside class="ad-slot" aria-label="Advertisement"><span class="ad-label">Advertisement</span><div class="ad-box">Ad space</div></aside>
+
+  <section class="card">
+    <h2>Payment breakdown</h2>
+    <div id="bd" class="bd"></div>
+  </section>
+
+  <section class="card">
+    <h2>Outstanding balance</h2>
+    <div class="lg"><span>With prepayments</span><span class="d">Without prepayments</span></div>
+    <div id="chart" class="chart"></div>
+    <p id="when" class="when"></p>
+    <input id="sl" type="range" min="0" max="240" value="60" aria-label="Month of the loan">
+    <div id="bal" class="tiles"></div>
+  </section>
+
+  <section class="card">
+    <div class="hd">
+      <h2>Amortization schedule</h2>
+      <div class="seg"><button id="vm" type="button" aria-pressed="true">Monthly</button><button id="vy" type="button" aria-pressed="false">Yearly</button></div>
+    </div>
+    <p id="unitnote" class="muted" style="margin-top:0"></p>
+    <div id="sched" class="tw"></div>
+  </section>
+
+  <!-- Ad slot 2: put your ad network code inside the ad-box div and remove the placeholder text. -->
+  <aside class="ad-slot" aria-label="Advertisement"><span class="ad-label">Advertisement</span><div class="ad-box">Ad space</div></aside>
+</div>
+<section class="card editorial">
+  <h2>Understand your loan before you commit</h2>
+  <p>An EMI is made up of principal and interest. In a reducing-balance loan, interest is calculated on the outstanding principal, so the interest portion generally falls as you repay the loan.</p>
+  <div class="editorial-grid">
+    <article><h3>How EMI works</h3><p>Your monthly instalment depends on the principal, periodic interest rate and number of instalments. Early payments usually contain a larger interest component.</p><a href="guide.html#how-emi-works">Learn how EMI is calculated →</a></article>
+    <article><h3>Make prepayments count</h3><p>Extra repayments can reduce the principal on which future interest is charged. Check fees, minimum amounts and lender rules before making a payment.</p><a href="guide.html#prepayment-tips">Read prepayment tips →</a></article>
+    <article><h3>Common questions</h3><p>Understand the difference between reducing your EMI and shortening your loan tenure, and what this estimate does not include.</p><a href="guide.html#faq">Read the FAQ →</a></article>
+  </div>
+</section>
+<p class="note">Estimates assume a fixed rate, interest on the reducing monthly balance, and extra payments immediately after the relevant EMI. Your lender’s figures, payment dates, fees and rounding rules may differ. This tool is for education and planning, not financial advice.</p>
+<footer class="site-footer"><span>© <span id="year"></span> EMIwise</span><span><a href="about.html">About</a><a href="guide.html">EMI guide</a><a href="privacy.html">Privacy policy</a></span></footer>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
