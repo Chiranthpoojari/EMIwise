@@ -1,1 +1,4 @@
-User-agent: *\nAllow: /\nSitemap: https://YOUR-DOMAIN/sitemap.xml\n
+﻿User-agent: *
+Allow: /
+
+Sitemap: https://emiwise.chiranth605.workers.dev/sitemap.xml
