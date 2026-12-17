@@ -169,31 +169,6 @@ The calculator estimates repayments using a monthly reducing-balance model:
 
 The calculation does not account for lender-specific fees, taxes, insurance, rate resets or payment-date variations. Results are estimates and should be checked against the lender's repayment schedule.
 
-## Production checklist
-
-Before treating the deployment as production-ready:
-
-- [ ] Replace `YOUR-DOMAIN` in `robots.txt` and `sitemap.xml`.
-- [ ] Add a valid publisher/contact identity to `privacy.html`.
-- [ ] Verify privacy disclosures against the actual hosting, analytics and advertising configuration.
-- [ ] Replace the sample `ads.txt` content with the exact authorised advertising-network entry, or remove the placeholder.
-- [ ] Add the required PDF vendor assets and test PDF generation.
-- [ ] Test responsive layouts and keyboard accessibility.
-- [ ] Verify calculation and prepayment scenarios.
-- [ ] Test CSV export and shareable URLs.
-- [ ] Configure uptime monitoring and performance checks if required.
-
-Do not describe monitoring or production security controls as active until they have been configured and verified.
-
-## Resume description
-
-**EMIwise — Static FinTech Application | CI/CD and Cloud Deployment**
-
-- Developed a responsive loan calculator with amortization schedules, lump-sum and recurring prepayments, shareable scenarios and CSV/PDF exports.
-- Implemented a GitHub Actions pipeline for JavaScript syntax checks and static-site validation, with automated Cloudflare Pages deployment on pushes to `main`.
-- Configured static hosting resources, documented deployment requirements and prepared a release-verification and rollback procedure.
-
-Only claim successful cloud deployment and configured security controls after verifying them in your own GitHub and Cloudflare accounts.
 
 ## CI Validation
 
